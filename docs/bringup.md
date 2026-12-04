@@ -726,3 +726,32 @@ and UnpauseGame. The page and its hint need both the pause and the mark. `[PAGE]
 
 **Tested** (PAL disc, user, controller, 2026-12-04): the Folio Bruti closes on Back; Start then Back still opens PC
 Settings.
+
+## PC Settings in the Options menus (2026-12-04)
+
+**Wanted** (user): the settings in the game's own menus, as HP1 and HP2 have a Settings row there, with every
+graphics option.
+
+**The menus.** POA_FE (title) and POA_IG_OPT (pause) each hold two options pages: the Xbox's three rows (Flying
+Control, Vibration, Subtitles; POA_FE frame 345, POA_IG_OPT frame 277) and the PS2's and GameCube's four (frames 260
+and 190), whose second row, Centre Screen (`GUI_GENFRTXT_CENTRESCREEN_001`), opens a page that moves the picture on
+the TV (POA_FE frame 762, POA_IG_OPT frame 362). Apart from that row the two pages place the same characters.
+
+**Change** (`hle_frontend.c`, after the APT loader `sub_001AB300`, each word checked against the disc's first):
+- POA_FE: frame 118's GotoFrame 345 (the four-row title menu's Options, Xbox branch) and the five-row menu's (the Quit
+  Game patch, 4D6C0) go to 260. POA_IG_OPT: the Xbox's GotoFrame 277 goes to 190.
+- Centre Screen chosen: the code that removes the key listener and goes to the Centre Screen page is branched over to
+  the row's own click, `FSCommand:PlaySound`, whose argument is a marker. In POA_FE the replaced PushData's item
+  pointer becomes four Stop opcodes: the loader walks the code opcode by opcode (the first try left the pointer and the
+  click never reached the dispatcher).
+- The row's text fields (POA_FE characters 54 and 77, POA_IG_OPT character 61) get an empty variable and "PC
+  Settings" as their own text, written over the Centre Screen page title's variable string; the marker is written
+  over another copy of it.
+- The dispatcher `sub_0001DF80` sees the marker, opens the page (over the pause menu while it is up, else the title)
+  and plays the click with its original argument.
+
+The page (`scda/app/menu.cpp`) now lists Gameplay, Graphics, Controls and Accessibility, each with all of its F10
+tab's value rows, as HP1/HP2's Settings pages do; B goes back a level. Back on the pause menu still opens it.
+
+**Tested** (PAL disc, user, controller, 2026-12-04): Options in the title menu and the pause menu show PC Settings,
+choosing it opens the page, and Options works on afterwards.

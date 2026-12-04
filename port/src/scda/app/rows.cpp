@@ -23,7 +23,7 @@ enum Id {
     kBrightness, kContrast, kFpsCounter, kSpeakers, kKbm, kMouseSensitivity,
     kMouseInvertY, kMoveMode, kPaceSneak, kPaceWalk, kController, kBackgroundPad, kDeadzoneLeft, kSensitivityLeft,
     kDeadzoneRight, kCameraSpeed, kInvertX, kInvertY, kSneakPad, kVibration, kVibrationStrength, kCutsceneSkip, kIntroSkip,
-    kCutsceneBars, kQuitItem, kColorBlind, kColorBlindStrength, kDebugLogs, kDebugMenu, kIds
+    kCutsceneBars, kQuitItem, kSettingsItem, kColorBlind, kColorBlindStrength, kDebugLogs, kDebugMenu, kIds
 };
 
 // how a row's value reads and steps: an on / off flag, a list of choices, or a range; the display mode, aspect ratio
@@ -108,6 +108,7 @@ const Def kDefs[kIds] = {
     /* kIntroSkip */ Flag(&S::intro_skip),
     /* kCutsceneBars */ Flag(&S::cutscene_bars),
     /* kQuitItem */ Flag(&S::quit_item),
+    /* kSettingsItem */ Flag(&S::settings_item),
     /* kColorBlind */ List(&S::colorblind, kColorBlind_, kColorBlindNames),
     /* kColorBlindStrength */ Range(&S::colorblind_strength, 0, 100, 10, "%"),
     /* kDebugLogs */ Flag(&S::debug_logs),
@@ -174,6 +175,7 @@ const Row kGameplayRows[] = {
     Val(kCutsceneBars, "Cutscene bars (16:9)", true),
     Head("Menus"),
     Val(kQuitItem, "Quit Game in the title menu"),
+    Val(kSettingsItem, "PC Settings in Options"),
 };
 const Row kAccessibilityRows[] = {
     Head("Colour blindness"),
@@ -408,6 +410,7 @@ const char* Note(const Row& row) {
         case kSneakPad: return "Harry sneaks with a gentle push of the stick; the toggle holds that pace.";
         case kMoveMode: return "Mouse wheel in game:  down  Sneak  <  Walk  <  Run  up";
         case kCutsceneSkip: case kIntroSkip: return "Not working in this game yet";
+        case kSettingsItem: return "A row in the title menu's and the pause menu's Options that opens these settings; from the menu's next load.";
         case kQuitItem: return "A fifth row on the title menu that leaves to the desktop; from the title menu's next load.";
         case kDebugMenu:
             return "The developers' chapter and room select, which the front end asks for on its title screen.";

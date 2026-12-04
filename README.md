@@ -66,9 +66,9 @@ your disc's `default.xbe` and installs the right one.
 
 - **F10** anywhere: every option, over the game, with the same tabs and rows as the sibling ports (Graphics, Audio,
   Controls, Gameplay, Accessibility, Debug).
-- **PC Settings** while the game is paused: press **Back** (View/Select on a modern pad) for the display, frame rate,
-  anti-aliasing, controller and keyboard settings, drawn in the game's own menu area. Up/down picks a row, left/right
-  changes it, B or Back closes.
+- **PC Settings** in the title menu's and the pause menu's **Options** (or **Back**, View/Select on a modern pad, while
+  the game is paused): Gameplay, Graphics, Controls and Accessibility, each with all of its F10 rows, drawn in the
+  game's own menu area. Up/down picks, A opens a section, left/right changes a row, B goes back.
 - **Alt+Enter** switches windowed / borderless; **Alt+F4** quits.
 
 Both save to `hppoa.toml`. Highlights: 60 fps by default with the game running at the right speed (30 fps and higher
@@ -82,7 +82,7 @@ remapping, deadzones and vibration; colour-blind correction filters. Every optio
 - **Works:** the title screen and attract loop, New Game through the Hogwarts Express into the first level, saving
   and loading, sound, 60 fps, 16:9, both discs.
 - **Not checked yet:** levels after the first. Reports from further in are very welcome.
-- **Not there yet:** a Settings page on the title menu (use F10 there), cutscene
+- **Not there yet:** cutscene
   fast-forward and the start-up logo skip (shown greyed out). Button prompts are always Xbox's.
 
 ## Archipelago
