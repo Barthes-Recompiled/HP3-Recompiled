@@ -169,6 +169,8 @@ Graphics
                          4x, 8x or 16x
   Picture
     Brightness, Contrast 50 leaves the picture as the game draws it
+    TV gamma             the game's own TV gamma: the one of your disc's
+                         region (default), NTSC, PAL, or Off
     FPS counter          shows the frame rate
 
 Audio

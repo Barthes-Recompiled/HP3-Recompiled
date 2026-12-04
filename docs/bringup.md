@@ -685,3 +685,20 @@ Background runs (window off-screen, no focus; `poa_newgame.pad` + Start at 135 s
 w169 (1280x720, 16:9) and w43 (1024x768, 4:3): `[PAGE] PC Settings opened` / `closed`, the hint under the pause
 menu, the page centred in the 4:3 menu area, Right stepped Frame rate 60 -> 120, B closed it and the pause menu
 stayed on Resume Game (no press leaked into APT).
+
+## TV gamma on the PAL disc (2026-12-04)
+
+**Report** (user, PAL disc): the colours look washed out, the dark parts greyish.
+
+**Cause.** Renderer init `sub_000313A0` (from 0x00034A2F) calls `D3DDevice_SetGammaRamp` with one of two tables by
+the video standard: 0x2CB728 when XGetVideoStandard is NTSC (display+0x3078 = 1, the same flag that sets the 30 fps
+frame floor), 0x2CB428 on PAL. The NTSC ramp lifts the shadows (16 -> 25, 64 -> 68) and holds the top back
+(224 -> 203, blue 188); the PAL one is an S-curve (64 -> 55, 192 -> 200). The kernel answers an NTSC console
+(`XC_FACTORY_AV_REGION`, for 60 Hz), so the PAL disc got the NTSC ramp, made for the other TV standard.
+
+**Fix.** The `SetGammaRamp` HLE keeps the table the title asked for and sends, when it is one of the two, the ramp
+of the disc's region (certificate game region at +0xA0: 4 alone is PAL). `tv_gamma` (F10 > Graphics > TV gamma)
+chooses: 0 the disc's region, 1 NTSC, 2 PAL, 3 none (identity); a change applies at the next Swap. `[GAMMA]` logs the
+choice. The NTSC disc keeps the ramp it had.
+
+**Tested** (PAL disc, user, 2026-12-04): the picture no longer looks washed out.
