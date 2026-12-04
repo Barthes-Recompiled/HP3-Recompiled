@@ -685,3 +685,26 @@ Background runs (window off-screen, no focus; `poa_newgame.pad` + Start at 135 s
 w169 (1280x720, 16:9) and w43 (1024x768, 4:3): `[PAGE] PC Settings opened` / `closed`, the hint under the pause
 menu, the page centred in the 4:3 menu area, Right stepped Frame rate 60 -> 120, B closed it and the pause menu
 stayed on Resume Game (no press leaked into APT).
+
+## Quit Game on the title menu (2026-12-04)
+
+**Wanted.** A way out to the desktop from the menus (README: "Quit To Desktop ... use Alt+F4").
+
+**The menu.** The title menu is the APT movie POA_FE (`data/gui/poa_fe.big`: POA_FE.apt at offset 288, 379416
+bytes, POA_FE.const after it). Read with OpenSAGE's APT opcode table, frame 0's script sends an Xbox or GameCube to
+frame 1, the four-row menu (key handler at frame 25), and a PS2 to frame 119, the same menu laid out for five rows,
+the fifth EyeToy's "After School Games" (key handler at frame 143, choosing it runs FSCommand StopAmbience and
+GotoFrame 901, the EyeToy video). The FSCommand dispatcher `sub_0001DF80(name, arg)` (cdecl) walks a table of 84
+names; the Xbox build maps StartEyetoy to `sub_001AD2D0`, a shared `ret`. `GUI_GENFRTXT_QUITGAME_001` ("Quit Game",
+the pause menu's) is in every language of `variables/Apt_Text.txt`.
+
+**Change** (`port/src/hle_frontend.c`). After the APT loader `sub_001AB300` (thiscall, `ret 0x14`: big buffer, name,
+&apt, &const) has found POA_FE, 24 words of the .apt are changed, each checked against the disc's word first (none
+if any differs): every GotoFrame 1 back to the title menu goes to 119; Options from the five-row menu goes to the
+Xbox options page (345, not the PS2's 260); New Game branches to the four-row menu's script (the controller-removed
+check); the fifth row sends StartEyetoy and stays on its frame; its text field reads `GUI_GENFRTXT_QUITGAME_001`
+(over an unused copy of the GBA link page's string); the EyeToy logo is scaled to nothing. The dispatcher override
+takes StartEyetoy as `HalReturnToFirmware(2)`. `[MENU]` logs both.
+
+**Tested** (PAL disc, user, 2026-12-04): the title menu shows five rows, the fifth "Quit Game" in the menu's own
+look, and choosing it closes the game.

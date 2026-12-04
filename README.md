@@ -82,7 +82,7 @@ remapping, deadzones and vibration; colour-blind correction filters. Every optio
 - **Works:** the title screen and attract loop, New Game through the Hogwarts Express into the first level, saving
   and loading, sound, 60 fps, 16:9, both discs.
 - **Not checked yet:** levels after the first. Reports from further in are very welcome.
-- **Not there yet:** Quit To Desktop (use Alt+F4), a Settings page on the title menu (use F10 there), cutscene
+- **Not there yet:** a Settings page on the title menu (use F10 there), cutscene
   fast-forward and the start-up logo skip (shown greyed out). Button prompts are always Xbox's.
 
 ## Archipelago

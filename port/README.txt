@@ -9,7 +9,7 @@ first level, with saving and loading, at 30 and 60 fps. Later levels have not
 been checked yet. Builds support the North American (NTSC-U) and European
 (PAL) discs; use the build made for your disc (the Barthes Launcher picks it).
 
-Not in this beta yet: "Quit To Desktop" in the menus (use Alt+F4), a
+Not in this beta yet: a
 settings page on the title menu (use F10 there), cutscene fast-forward and
 the start-up logo skip (their options are there but greyed out), and the
 Archipelago randomizer (coming soon).
@@ -86,7 +86,7 @@ changes apply at the next start.
 Only one copy of the game runs at a time: starting it again brings the
 running game to the front.
 
-Quitting: Alt+F4 (a "Quit To Desktop" menu entry comes in a later version).
+Quitting: Quit Game, the title menu's last row, or Alt+F4.
 
 Keys that always work
   F10          Options (see below)
@@ -203,6 +203,8 @@ Gameplay
   Cutscene fast-forward, Skip start-up logos
                          greyed out: "Not working in this game yet"
   Cutscene bars (16:9)    keeps the original bars over widescreen cutscenes
+  Quit Game in the title menu  a fifth row under Options that leaves to the
+                         desktop; off: the Xbox's four rows
 
 Accessibility
   Colour blindness
