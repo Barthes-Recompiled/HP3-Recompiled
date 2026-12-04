@@ -708,3 +708,21 @@ takes StartEyetoy as `HalReturnToFirmware(2)`. `[MENU]` logs both.
 
 **Tested** (PAL disc, user, 2026-12-04): the title menu shows five rows, the fifth "Quit Game" in the menu's own
 look, and choosing it closes the game.
+
+## Folio Bruti would not close (2026-12-04, issue #12)
+
+**Report** (issue #12): at Hogwarts Ron asks to see the Folio Bruti; Back, which closes it, opened the port's PC
+Settings page instead.
+
+**Cause.** The page opened on Back whenever the game was between the FSCommands PauseGame and UnpauseGame. POA_IG's
+`SwitchToInventory` also calls PauseGame (then loads POA_IG_REMEMBRAL through POA_TRANSITIONAL), and the inventory's
+screens close on Back: POA_QUEST_FOLIO_BRUTI's key handler compares the key with `_level0.BackKeyID` and calls
+`ExitToQuests`. `SwitchToPause` calls PauseGame and loads POA_IG_OPT, the pause menu.
+
+**Fix** (`hle_pause.c`). The APT player's loader `sub_001AB4E0` (thiscall; 4 load slots of 0x110 bytes from +4: a
+state word, the movie's name at +8; the state goes back to 0 when the load is done) is overridden to see which movie
+came in last. POA_IG_OPT marks the pause menu; any other movie but POA_TRANSITIONAL clears the mark, as do PauseGame
+and UnpauseGame. The page and its hint need both the pause and the mark. `[PAGE] movie <name>` logs each load.
+
+**Tested** (PAL disc, user, controller, 2026-12-04): the Folio Bruti closes on Back; Start then Back still opens PC
+Settings.
