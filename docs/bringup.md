@@ -702,3 +702,22 @@ of the fast-forward is unchanged: hold Start or Back for half a second, the game
 cutscene's own end, muted, everything in it still run.
 
 **Tested** (PAL disc, user, 2026-12-04): holding Start runs a cutscene to its end and play goes on from there.
+
+## Voices ahead of a level's opening cutscene (2026-12-04)
+
+**Report** (user, PAL disc): when the loading screen goes and a level opens on a cutscene (the Hogwarts Express), its
+voices are not in step with the picture for the first seconds, then come right.
+
+**Log** (`[CUTSCENE]` with times, `[HITCH]` for frames over 100 ms, both added here). The cutscene starts, then one
+frame takes about 5 s, behind the loading screen: the level's last packages load. The frame timer `sub_001A7450`
+(this 0x38BA6C) steps its clock at most 100 ms a frame, so the cutscene's script moved 0.1 s in that time, while the
+mixer played the first line for 5 s. No long frames after the load: the line was simply ahead until the next one
+started in step. The user heard a line before its time, which matches.
+
+**Fix.** `sub_001A7450`'s override stamps each frame (`hppoa_FrameTick`). While a cutscene is set (the fast-forward's
+`cutscene()`) and the last frame is over 250 ms old, `hppoa_AudioHeld` is true and the mixer writes silence without
+rendering, so every voice stays where it was and goes on with the picture. After 20 s the voices go on regardless, so
+a load can never wait on them. `[DSOUND] voices held <ms>` logs each hold. A frame over 250 ms elsewhere in a
+cutscene holds the sound the same way, which keeps it with the picture there too.
+
+**Tested** (PAL disc, user, 2026-12-04): the Hogwarts Express's opening cutscene is in step from its first line.
