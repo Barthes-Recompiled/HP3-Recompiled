@@ -685,3 +685,73 @@ Background runs (window off-screen, no focus; `poa_newgame.pad` + Start at 135 s
 w169 (1280x720, 16:9) and w43 (1024x768, 4:3): `[PAGE] PC Settings opened` / `closed`, the hint under the pause
 menu, the page centred in the 4:3 menu area, Right stepped Frame rate 60 -> 120, B closed it and the pause menu
 stayed on Resume Game (no press leaked into APT).
+
+## Quit Game on the title menu (2026-12-04)
+
+**Wanted.** A way out to the desktop from the menus (README: "Quit To Desktop ... use Alt+F4").
+
+**The menu.** The title menu is the APT movie POA_FE (`data/gui/poa_fe.big`: POA_FE.apt at offset 288, 379416
+bytes, POA_FE.const after it). Read with OpenSAGE's APT opcode table, frame 0's script sends an Xbox or GameCube to
+frame 1, the four-row menu (key handler at frame 25), and a PS2 to frame 119, the same menu laid out for five rows,
+the fifth EyeToy's "After School Games" (key handler at frame 143, choosing it runs FSCommand StopAmbience and
+GotoFrame 901, the EyeToy video). The FSCommand dispatcher `sub_0001DF80(name, arg)` (cdecl) walks a table of 84
+names; the Xbox build maps StartEyetoy to `sub_001AD2D0`, a shared `ret`. `GUI_GENFRTXT_QUITGAME_001` ("Quit Game",
+the pause menu's) is in every language of `variables/Apt_Text.txt`.
+
+**Change** (`port/src/hle_frontend.c`). After the APT loader `sub_001AB300` (thiscall, `ret 0x14`: big buffer, name,
+&apt, &const) has found POA_FE, 24 words of the .apt are changed, each checked against the disc's word first (none
+if any differs): every GotoFrame 1 back to the title menu goes to 119; Options from the five-row menu goes to the
+Xbox options page (345, not the PS2's 260); New Game branches to the four-row menu's script (the controller-removed
+check); the fifth row sends StartEyetoy and stays on its frame; its text field reads `GUI_GENFRTXT_QUITGAME_001`
+(over an unused copy of the GBA link page's string); the EyeToy logo is scaled to nothing. The dispatcher override
+takes StartEyetoy as `HalReturnToFirmware(2)`. `[MENU]` logs both.
+
+**Tested** (PAL disc, user, 2026-12-04): the title menu shows five rows, the fifth "Quit Game" in the menu's own
+look, and choosing it closes the game.
+
+## Folio Bruti would not close (2026-12-04, issue #12)
+
+**Report** (issue #12): at Hogwarts Ron asks to see the Folio Bruti; Back, which closes it, opened the port's PC
+Settings page instead.
+
+**Cause.** The page opened on Back whenever the game was between the FSCommands PauseGame and UnpauseGame. POA_IG's
+`SwitchToInventory` also calls PauseGame (then loads POA_IG_REMEMBRAL through POA_TRANSITIONAL), and the inventory's
+screens close on Back: POA_QUEST_FOLIO_BRUTI's key handler compares the key with `_level0.BackKeyID` and calls
+`ExitToQuests`. `SwitchToPause` calls PauseGame and loads POA_IG_OPT, the pause menu.
+
+**Fix** (`hle_pause.c`). The APT player's loader `sub_001AB4E0` (thiscall; 4 load slots of 0x110 bytes from +4: a
+state word, the movie's name at +8; the state goes back to 0 when the load is done) is overridden to see which movie
+came in last. POA_IG_OPT marks the pause menu; any other movie but POA_TRANSITIONAL clears the mark, as do PauseGame
+and UnpauseGame. The page and its hint need both the pause and the mark. `[PAGE] movie <name>` logs each load.
+
+**Tested** (PAL disc, user, controller, 2026-12-04): the Folio Bruti closes on Back; Start then Back still opens PC
+Settings.
+
+## PC Settings in the Options menus (2026-12-04)
+
+**Wanted** (user): the settings in the game's own menus, as HP1 and HP2 have a Settings row there, with every
+graphics option.
+
+**The menus.** POA_FE (title) and POA_IG_OPT (pause) each hold two options pages: the Xbox's three rows (Flying
+Control, Vibration, Subtitles; POA_FE frame 345, POA_IG_OPT frame 277) and the PS2's and GameCube's four (frames 260
+and 190), whose second row, Centre Screen (`GUI_GENFRTXT_CENTRESCREEN_001`), opens a page that moves the picture on
+the TV (POA_FE frame 762, POA_IG_OPT frame 362). Apart from that row the two pages place the same characters.
+
+**Change** (`hle_frontend.c`, after the APT loader `sub_001AB300`, each word checked against the disc's first):
+- POA_FE: frame 118's GotoFrame 345 (the four-row title menu's Options, Xbox branch) and the five-row menu's (the Quit
+  Game patch, 4D6C0) go to 260. POA_IG_OPT: the Xbox's GotoFrame 277 goes to 190.
+- Centre Screen chosen: the code that removes the key listener and goes to the Centre Screen page is branched over to
+  the row's own click, `FSCommand:PlaySound`, whose argument is a marker. In POA_FE the replaced PushData's item
+  pointer becomes four Stop opcodes: the loader walks the code opcode by opcode (the first try left the pointer and the
+  click never reached the dispatcher).
+- The row's text fields (POA_FE characters 54 and 77, POA_IG_OPT character 61) get an empty variable and "PC
+  Settings" as their own text, written over the Centre Screen page title's variable string; the marker is written
+  over another copy of it.
+- The dispatcher `sub_0001DF80` sees the marker, opens the page (over the pause menu while it is up, else the title)
+  and plays the click with its original argument.
+
+The page (`scda/app/menu.cpp`) now lists Gameplay, Graphics, Controls and Accessibility, each with all of its F10
+tab's value rows, as HP1/HP2's Settings pages do; B goes back a level. Back on the pause menu still opens it.
+
+**Tested** (PAL disc, user, controller, 2026-12-04): Options in the title menu and the pause menu show PC Settings,
+choosing it opens the page, and Options works on afterwards.

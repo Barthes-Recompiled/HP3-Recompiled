@@ -9,8 +9,7 @@ first level, with saving and loading, at 30 and 60 fps. Later levels have not
 been checked yet. Builds support the North American (NTSC-U) and European
 (PAL) discs; use the build made for your disc (the Barthes Launcher picks it).
 
-Not in this beta yet: "Quit To Desktop" in the menus (use Alt+F4), a
-settings page on the title menu (use F10 there), cutscene fast-forward and
+Not in this beta yet: cutscene fast-forward and
 the start-up logo skip (their options are there but greyed out), and the
 Archipelago randomizer (coming soon).
 
@@ -79,14 +78,14 @@ PLAYING
 Start hppoa.exe, or press Play in the Barthes Launcher.
 
 On the first start, pick your aspect ratio (4:3 or 16:9), display mode,
-resolution and controls with F10 for every option, or PC Settings (Back
-while the game is paused) for the main ones. Aspect ratio and speaker
+resolution and controls with F10 for every option, or PC Settings (Options
+in the title or pause menu) for the same ones in the game's menus. Aspect ratio and speaker
 changes apply at the next start.
 
 Only one copy of the game runs at a time: starting it again brings the
 running game to the front.
 
-Quitting: Alt+F4 (a "Quit To Desktop" menu entry comes in a later version).
+Quitting: Quit Game, the title menu's last row, or Alt+F4.
 
 Keys that always work
   F10          Options (see below)
@@ -121,14 +120,18 @@ full speed, so use the sneak toggle; a controller button can toggle it too
 (F10 > Controls > Sneak toggle button).
 
 
-PC SETTINGS (PAUSE MENU)
-------------------------
+PC SETTINGS (TITLE AND PAUSE MENUS)
+-----------------------------------
 
-While the game is paused, Back (the controller's View/Select button, or the
-key it is bound to) opens PC Settings over the pause menu: the display, frame
-rate, anti-aliasing, controller and keyboard settings. Up/down picks a row,
-left/right (or A on an on/off row) changes it, B or Back closes. Arrow keys,
-Enter and Esc work too. Changes apply at once and are saved to hppoa.toml.
+Options, in the title menu and in the pause menu, has a PC Settings row (where
+the PS2 version had Centre Screen). It opens the port's settings over the
+menu: Gameplay, Graphics, Controls and Accessibility, each with all of its F10
+rows. While the game is paused, Back (the controller's View/Select button, or
+the key it is bound to) opens it too. Up/down picks, A opens a section,
+left/right (or A on an on/off row) changes a row, B or Back goes back. Arrow
+keys, Enter and Esc work too. Changes apply at once and are saved to
+hppoa.toml. Gameplay > Menus > "PC Settings in Options" off leaves Options
+as on the Xbox.
 
 
 OPTIONS (F10)
@@ -203,6 +206,8 @@ Gameplay
   Cutscene fast-forward, Skip start-up logos
                          greyed out: "Not working in this game yet"
   Cutscene bars (16:9)    keeps the original bars over widescreen cutscenes
+  Quit Game in the title menu  a fifth row under Options that leaves to the
+                         desktop; off: the Xbox's four rows
 
 Accessibility
   Colour blindness
