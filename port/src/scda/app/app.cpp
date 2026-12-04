@@ -66,7 +66,7 @@ const Entry kEntries[] = {
     {"intro_skip", "RECOMP_INTRO_SKIP", Kind::Bool, FIELD(intro_skip), 0, 0,
      "the EA and Warner Bros. logo movies at start-up are left out; false as the Xbox (not working in this beta yet)"},
     {"cutscene_skip", "RECOMP_CUTSCENE_SKIP", Kind::Bool, FIELD(cutscene_skip), 0, 0,
-     "holding Start or Back for half a second fast-forwards a cutscene to its own end (muted, the picture held); false as the Xbox (not working in this beta yet)"},
+     "holding Start or Back for half a second fast-forwards a cutscene to its own end (muted, the picture held); false as the Xbox"},
     {"cutscene_bars", nullptr, Kind::Bool, FIELD(cutscene_bars), 0, 0,
      "16:9: cutscenes fill the screen and keep the console's black bars over the picture (subtitles in the bottom one)"},
     {"debug_menu", "RECOMP_DEBUG_MENU", Kind::Bool, FIELD(debug_menu), 0, 0,
