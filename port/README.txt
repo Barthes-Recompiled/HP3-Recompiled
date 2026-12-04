@@ -10,8 +10,8 @@ been checked yet. Builds support the North American (NTSC-U) and European
 (PAL) discs; use the build made for your disc (the Barthes Launcher picks it).
 
 Not in this beta yet: "Quit To Desktop" in the menus (use Alt+F4), a
-settings page on the title menu (use F10 there), cutscene fast-forward and
-the start-up logo skip (their options are there but greyed out), and the
+settings page on the title menu (use F10 there), the
+start-up logo skip (its option is there but greyed out), and the
 Archipelago randomizer (coming soon).
 
 
@@ -200,8 +200,9 @@ Controls
                          (Escape clears it); "Default keys" restores them
 
 Gameplay
-  Cutscene fast-forward, Skip start-up logos
-                         greyed out: "Not working in this game yet"
+  Cutscene fast-forward  hold Start or Back for half a second in a cutscene:
+                         it runs to its own end 16 times as fast, muted
+  Skip start-up logos    greyed out: "Not working in this game yet"
   Cutscene bars (16:9)    keeps the original bars over widescreen cutscenes
 
 Accessibility
