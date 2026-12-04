@@ -201,7 +201,7 @@ music (ours matches), and the swear screen plays a spoken voice line; ours has o
 - Comments that still describe PS code: hle_input.c (stick deadzone, ~line 243), profiler.c (~107),
   scda/app/input.cpp (~281, keyboard movement pace).
 - hppoa_trainer.exe's pages (spells, levels, checkpoints) are PS-shaped; the game side ignores them.
-- Settings with no PoA hook yet: cutscene_skip (cutscene state not found), intro_skip (movie names), Quit To Desktop
+- Settings with no PoA hook yet: intro_skip (movie names), Quit To Desktop
   (menus), 16:9 Hor+ (camera), the menu/loading/text-icon 2D handling.
 
 ## Regeneration (M1)
@@ -685,3 +685,20 @@ Background runs (window off-screen, no focus; `poa_newgame.pad` + Start at 135 s
 w169 (1280x720, 16:9) and w43 (1024x768, 4:3): `[PAGE] PC Settings opened` / `closed`, the hint under the pause
 menu, the page centred in the 4:3 menu area, Right stepped Frame rate 60 -> 120, B closed it and the pause menu
 stayed on Resume Game (no press leaked into APT).
+
+## Cutscene state for the fast-forward (2026-12-04)
+
+`hle_skip.c` (from Philosopher's Stone, where a cutscene was its letterbox bars) had no PoA state, so the
+fast-forward never started and F10 showed it greyed out.
+
+**Found.** The FSCommand table at 0x30EF28 maps SkipCutscene to `sub_0001FB90`, which calls the cutscene player's skip
+`sub_00061520` on the singleton `sub_000616A0` returns: 0x365EA8, made on first use under bit 0 of the guard word
+0x365F48. The skip acts only while +0x8C (the cutscene playing) is non-zero, and, unless forced, while +0x99 (the
+cutscene is skippable) is set. Watched in play, +0x8C is set exactly while a cutscene is on screen (`[CUTSCENE]` logs
+each start and end, with +0x8C and +0x99). Both addresses are the same on the PAL disc (`port/region/poa-eur.json`).
+
+**Change.** `cutscene()` is `(guard & 1) && player+0x8C != 0`; the row in F10 and the launcher is enabled. The rest
+of the fast-forward is unchanged: hold Start or Back for half a second, the game clock runs 16 times as fast to the
+cutscene's own end, muted, everything in it still run.
+
+**Tested** (PAL disc, user, 2026-12-04): holding Start runs a cutscene to its end and play goes on from there.
