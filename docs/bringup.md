@@ -685,3 +685,22 @@ Background runs (window off-screen, no focus; `poa_newgame.pad` + Start at 135 s
 w169 (1280x720, 16:9) and w43 (1024x768, 4:3): `[PAGE] PC Settings opened` / `closed`, the hint under the pause
 menu, the page centred in the 4:3 menu area, Right stepped Frame rate 60 -> 120, B closed it and the pause menu
 stayed on Resume Game (no press leaked into APT).
+
+## Character shadows drawn as lines (2026-12-04)
+
+**Report** (user, PAL disc, Hogwarts Express): thin dark lines on the wooden floor around Harry and the others,
+always there, moving and changing shape as the character moves, where a soft dark shadow belongs.
+
+**Capture** (F12, one frame). Each character's shadow caster is drawn into a 256x256 render target
+(0x0232F000 in that capture) with texture factor 0x80000000, z test and z write off, then that target is projected
+onto the floor. In the target only a one-pixel ring around each body had coverage. The caster's vertices, through
+its projection, have depth (z / w) well outside [0, 1] for most of the body; only the slice inside that range
+survived D3D12's depth clipping, so the ring. No draw asked for wireframe (captures now print ` fill <mode>` for a
+non-solid draw).
+
+**Fix.** A draw that neither tests nor writes depth gets `DepthClipEnable = FALSE`: depth cannot change what it
+draws except through that clip. Every other draw is clipped as before. Such pipelines get their own cache name.
+`RECOMP_DEPTH_CLIP=1` clips everything again. That the NV2A draws these casters whole is inferred from the console's
+solid shadows, not checked on hardware.
+
+**Tested** (PAL disc, user, 2026-12-04): the lines are gone and the characters have their dark shadows.
